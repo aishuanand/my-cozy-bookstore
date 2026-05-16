@@ -100,7 +100,7 @@ function AccountPage() {
                   <p className="text-sm mt-1">{new Date(o.created_at).toLocaleDateString()}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-primary font-medium">${Number(o.total).toFixed(2)}</p>
+                  <p className="text-primary font-medium">${Number(o.total).toLocaleString("en-IN")}</p>
                   <p className="text-xs text-muted-foreground capitalize">{o.status}</p>
                 </div>
               </li>
