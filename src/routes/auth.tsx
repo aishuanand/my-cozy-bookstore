@@ -83,6 +83,14 @@ function AuthPage() {
               {loading ? "Please wait..." : mode === "signin" ? "Sign in" : "Create account"}
             </Button>
           </form>
+          {mode === "signin" && (
+            <Link
+              to="/forgot-password"
+              className="mt-4 block text-center text-sm text-muted-foreground hover:text-foreground transition"
+            >
+              Forgot your password?
+            </Link>
+          )}
           <button
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
             className="mt-6 w-full text-sm text-muted-foreground hover:text-foreground transition"
