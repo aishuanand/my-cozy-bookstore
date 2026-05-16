@@ -92,7 +92,7 @@ function CartPage() {
                 <div className="flex-1">
                   <h3 className="font-serif text-lg">{i.books?.title}</h3>
                   <p className="text-sm text-muted-foreground">{i.books?.author}</p>
-                  <p className="text-sm text-primary mt-1">${i.books?.price.toFixed(2)}</p>
+                  <p className="text-sm text-primary mt-1">₹{i.books?.price.toLocaleString("en-IN")}</p>
                   <div className="flex items-center gap-2 mt-3">
                     <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => setQty(i.id, i.quantity - 1)}>
                       <Minus className="h-3 w-3" />
@@ -106,20 +106,20 @@ function CartPage() {
                     </Button>
                   </div>
                 </div>
-                <div className="font-medium">${((i.books?.price ?? 0) * i.quantity).toFixed(2)}</div>
+                <div className="font-medium">₹{((i.books?.price ?? 0) * i.quantity).toLocaleString("en-IN")}</div>
               </li>
             ))}
           </ul>
           <aside className="h-fit rounded-lg border border-border bg-card p-6 sticky top-24">
             <h2 className="font-serif text-xl mb-4">Summary</h2>
             <div className="flex justify-between text-sm mb-2">
-              <span className="text-muted-foreground">Subtotal</span><span>${total.toFixed(2)}</span>
+              <span className="text-muted-foreground">Subtotal</span><span>₹{total.toLocaleString("en-IN")}</span>
             </div>
             <div className="flex justify-between text-sm mb-4">
               <span className="text-muted-foreground">Shipping</span><span>Free</span>
             </div>
             <div className="border-t border-border pt-4 flex justify-between font-serif text-lg">
-              <span>Total</span><span className="text-primary">${total.toFixed(2)}</span>
+              <span>Total</span><span className="text-primary">₹{total.toLocaleString("en-IN")}</span>
             </div>
             <Button onClick={checkout} disabled={placing}
               className="w-full mt-6 bg-primary text-primary-foreground hover:bg-accent">

@@ -96,7 +96,7 @@ function Index() {
                 </div>
                 <h3 className="font-serif text-lg leading-tight">{b.title}</h3>
                 <p className="text-sm text-muted-foreground mt-0.5">{b.author}</p>
-                <p className="text-sm text-primary mt-2 font-medium">${b.price.toFixed(2)}</p>
+                <p className="text-sm text-primary mt-2 font-medium">₹{b.price.toLocaleString("en-IN")}</p>
               </article>
             ))}
           </div>
