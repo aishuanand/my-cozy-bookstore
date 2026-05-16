@@ -1,14 +1,15 @@
-FROM node:20
+FROM oven/bun:1 as build
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install
-
 COPY . .
 
-RUN npm run build
+RUN bun install
 
-EXPOSE 3000
+RUN bun run build
 
-CMD ["npm", "start"]
+FROM nginx:alpine
+
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 80
